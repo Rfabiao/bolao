@@ -1,3 +1,10 @@
-# Bolão v1.3
-Faça backup do schema bolao. Execute upgrade-v1.3.sql uma única vez no SQL Editor do projeto existente. Não execute supabase.sql novamente (base histórica). Preserve seu config.js publicado. Atualize index.html, admin.html e api.js juntos. A versão antiga deixa de aceitar cadastros após a migração. Não divulgue antes de homologar.
-Participantes antigos: emita código no painel e entregue privadamente. Novos: guarde o código exibido no envio. Reversão exclui somente o cadastro pendente e seus jogos, liberando as dezenas; reenvio cria novo código. Não há recuperação automática de código perdido. Apostas na lotérica exigem pagamento; reverta marcações antes de reverter pagamento. Comprovante opcional. Exportação inclui todos os jogos. Teste com dados fictícios: cadastro, recuperação, cancelamento, duplicidade, pagamento, lotérica, exportação, resultado e acesso não autorizado. Verifique também permissões de escrita e execução das novas RPCs. SQL não executado neste ambiente; faça homologação antes de uso real. Proteção contra abuso de cadastro público ainda necessária.
+# Bolão Mega-Sena 2.0 — candidato a homologação
+
+1. Faça backup do schema bolao e dos arquivos publicados. Não altere FinanTech.
+2. Em ambiente de teste equivalente à v1.3, execute upgrade-v2.0.sql no SQL Editor. O script remove participantes, jogos e resultados antigos; preserva bolao.admins e auth.users. Não execute duas vezes.
+3. Mantenha o config.js publicado (URL e chave publicável). O arquivo incluído é modelo. Mantenha bolao nos schemas expostos.
+4. Publique index.html, admin.html e api.js no GitHub Pages. Entre no portal administrativo, cadastre concurso, bolão e copie o link.
+5. Administradores restritos precisam de conta Auth já existente; atribua acesso por e-mail e bolão. Não altere contas FinanTech.
+
+## Homologação obrigatória
+Teste dois bolões no mesmo concurso, mesmo CPF em ambos, duplicidade interna, limite de vagas, prazo, alteração de jogos pendentes, pagamento, lotérica, reversões, exportação, resultado e isolamento com dois administradores. A substituição de jogos é atômica no reenvio, mantendo os anteriores até sucesso. Códigos são aleatórios e armazenados como hash. Limite básico por CPF/grupo/hora; não substitui CAPTCHA ou proteção de borda. Não foi executado contra PostgreSQL/Supabase nem testado no navegador. Não publicar em produção antes da homologação. Interface administrativa usa diálogos simples para cadastro. CSV usa ponto e vírgula e BOM UTF-8.
